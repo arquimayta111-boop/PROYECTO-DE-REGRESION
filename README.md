@@ -111,5 +111,5 @@ https://www.datosabiertos.gob.pe/dataset/visitantes-sitios-arqueologicos
 
 ## Licencia
 
-Código: define aquí la licencia de tu repositorio (por ejemplo, MIT). Los datos pertenecen al Ministerio
+Código: "licencia MIT". Los datos pertenecen al Ministerio
 de Cultura del Perú y se rigen por los términos de la Plataforma Nacional de Datos Abiertos.
