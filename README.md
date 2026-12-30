@@ -56,7 +56,7 @@ diagnóstico de residuos y versiones del entorno).
 ## Decisiones de diseño
 
 - **Objetivo:** `TOTAL` por sitio y mes; se suman una sola vez las categorías Nacionales y Extranjeros.
-  No se reconstruye desde componentes, porque algunos no cuadran con los subtotales oficiales.
+  Se usa la columna oficial, sin reconstruirla desde sus componentes.
 - **Sin fuga de datos:** rezagos de 1, 12 y 24 meses y ventanas móviles desplazadas un mes; partición
   70/15/15 por meses (los dos sitios de cada mes van al mismo bloque); imputación, codificación y
   escalamiento dentro del `Pipeline` y ajustados solo con entrenamiento; modelo elegido por RMSE de
@@ -72,16 +72,24 @@ diagnóstico de residuos y versiones del entorno).
 
 | Sección del informe | Salida del pipeline |
 |---|---|
-| 3.2 Auditoría (Tabla 3) | `resumen.json → auditoria` |
-| 4 EDA (Tabla 5, Figura 1) | `tablas/eda_descriptivos.csv`, `figuras/fig1_evolucion.png`, `resumen.json → eda` |
-| 5.3 Partición (Tabla 8) | `tablas/particion.csv` |
-| 6.1 CV temporal (Tabla 10) | `tablas/cv_temporal.csv` |
-| 6.2 Validación y prueba (Tabla 11, Figura 3) | `tablas/metricas_validacion.csv`, `metricas_prueba.csv`, `figuras/fig3_rmse_modelos.png` |
-| 6.3 Línea base (Tabla 12) | `resumen.json → linea_base_lag1` |
-| 6.4 Real vs. predicho (Figura 4) | `figuras/fig4_real_vs_predicho.png`, `tablas/predicciones_prueba.csv` |
-| 7.1 Por sitio (Tabla 13) | `tablas/metricas_por_sitio.csv` |
-| 7.2 Residuos (Tabla 14) | `resumen.json → diagnostico_residuos` |
-| 7.3 Importancia (Tabla 15, Figura 5) | `tablas/importancia_permutacion.csv`, `figuras/fig5_importancia.png` |
+| 2.2 Auditoría (Tabla 2) | `resumen.json → auditoria` |
+| 2.5 Partición (Tabla 4) | `tablas/particion.csv` |
+| 3.1 EDA (Tablas 8 y 9, Figura 2) | `tablas/eda_descriptivos.csv`, `figuras/fig2_evolucion.png`, `resumen.json → eda` |
+| 3.2 CV temporal (Tabla 10) | `tablas/cv_temporal.csv` |
+| 3.3 Validación y prueba (Tabla 11, Figura 3) | `tablas/metricas_validacion.csv`, `metricas_prueba.csv`, `figuras/fig3_rmse_modelos.png` |
+| 3.4 Línea base (Tabla 12) | `resumen.json → linea_base_lag1` |
+| 3.5 Real vs. predicho (Figura 4) | `figuras/fig4_real_vs_predicho.png`, `tablas/predicciones_prueba.csv` |
+| 3.6 Por sitio (Tabla 13) | `tablas/metricas_por_sitio.csv` |
+| 3.7 Residuos (Tabla 14) | `resumen.json → diagnostico_residuos` |
+| 3.8 Importancia (Tabla 15, Figura 5) | `tablas/importancia_permutacion.csv`, `figuras/fig5_importancia.png` |
+
+## Notas sobre la búsqueda y la auditoría
+
+- **Grilla de Random Forest:** se limita a `max_depth` 5 u 8 con `min_samples_leaf` 2. Una grilla más
+  amplia elige otra configuración por validación cruzada y cambia las cifras del RFR.
+- **Componentes del total:** las discrepancias de la Tabla 2 (30 en pagantes, 1 en no pagantes) aparecen
+  al sumar solo adultos, estudiantes y niños. Al incluir las columnas de boletos especiales
+  (`*_BOLESPPAGANTES`, `*_BOLESPNOPAGANTES`) no queda ninguna discrepancia.
 
 ## Entorno verificado
 

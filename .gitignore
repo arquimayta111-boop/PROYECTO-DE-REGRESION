@@ -1,8 +1,4 @@
-__pycache__/
-*.pyc
 .venv/
+__pycache__/
 .pytest_cache/
-.ipynb_checkpoints/
-# Resultados generados por el pipeline (se pueden regenerar)
-outputs/*
-!outputs/.gitkeep
+outputs/
