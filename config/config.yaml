@@ -1,0 +1,45 @@
+# Todos los parámetros del proyecto. Cambiar un valor no exige tocar el código.
+semilla: 42
+
+datos:
+  ruta: data/raw/visitantes_sitios_arqueologicos.csv
+  codificacion: latin-1
+  separador: ";"
+  sha256: 67963828f7333ac7a44da392af116d60f312e7419d85dfd28dc1d6ae248fda24
+  departamento: Puno
+
+variables:
+  rezagos: [1, 12, 24]
+  ventana: 3
+  anio_origen: 2007
+
+particion:
+  entrenamiento: 0.70
+  validacion: 0.15      # el resto es prueba
+  folds: 3
+  meses_por_fold: 12
+
+escala_objetivo_annr: 1000
+
+modelos:               # grilla de búsqueda (validación cruzada temporal)
+  RLM: {}
+  KNNR:
+    n_neighbors: [3, 5, 8, 12]
+    weights: [uniform, distance]
+    p: [1, 2]
+  DTR:
+    max_depth: [3, 5, 8]
+    min_samples_leaf: [2, 5, 10]
+  RFR:
+    n_estimators: [250]
+    max_depth: [5, 8]           # grilla reconstruida: ver README
+    min_samples_leaf: [2]
+  ANNR:
+    hidden_layer_sizes: [[32], [64, 32]]
+    alpha: [0.01, 0.1, 1.0]
+    max_iter: [500]
+
+importancia:
+  repeticiones: 30
+
+salida: outputs

@@ -1,0 +1,4 @@
+bloque,meses,filas,desde,hasta
+entrenamiento,149,298,2009-01-01,2021-05-01
+validacion,32,64,2021-06-01,2024-01-01
+prueba,33,66,2024-02-01,2026-10-01
